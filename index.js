@@ -21,9 +21,14 @@ client.on('interactionCreate', async (interaction) => {
 
   switch (interaction.commandName) {
     case 'createkey': {
-      const days = interaction.options.getInteger('days');
-      const hours = interaction.options.getInteger('hours');
-      const body = hours ? { hours, max_devices: 1 } : { duration: days || 30, max_devices: 1 };
+      const dur = interaction.options.getString('duration');
+      const body = {
+        '1day': { type: 'days', duration: 1, max_devices: 1 },
+        '30days': { type: 'days', duration: 30, max_devices: 1 },
+        '6months': { type: 'months', duration: 6, max_devices: 1 },
+        'lifetime': { type: 'lifetime', max_devices: 1 }
+      }[dur];
+
       const d = await pwf('POST', 'keys', body);
       await interaction.editReply(`Raw: ${JSON.stringify(d)}`);
       break;

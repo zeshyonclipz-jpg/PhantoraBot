@@ -7,8 +7,16 @@ rest.put(Routes.applicationGuildCommands(process.env.DISCORD_APP_ID, process.env
     {
       name: 'createkey', description: 'Create a license key',
       options: [
-        { name: 'days', type: 4, description: 'Duration in days', required: false },
-        { name: 'hours', type: 4, description: 'Duration in hours', required: false }
+        {
+          name: 'duration', type: 3, required: true,
+          description: 'Key duration',
+          choices: [
+            { name: '1 Day', value: '1day' },
+            { name: '30 Days', value: '30days' },
+            { name: '6 Months', value: '6months' },
+            { name: 'Lifetime', value: 'lifetime' }
+          ]
+        }
       ]
     },
     {
