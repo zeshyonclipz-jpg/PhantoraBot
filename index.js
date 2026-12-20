@@ -16,7 +16,7 @@ client.on('interactionCreate', async (interaction) => {
     body: JSON.stringify({ duration: 30, max_devices: 1 })
   });
   const data = await res.json();
-  await interaction.reply({ content: `\`${data.key}\``, flags: 64 });
+  await interaction.reply({ content: `Raw: ${JSON.stringify(data)}`, flags: 64 });   
 });
 
 client.login(process.env.DISCORD_TOKEN);   
